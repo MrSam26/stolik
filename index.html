@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="assets/branding/logo-40.svg" type="image/svg+xml">
+  <title>СТОЛИК — бронирование столиков</title>
+  <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <script defer src="assets/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/visitor.js"></script>
+</head>
+<body class="visitor-page" data-page="home">
+  <header class="stolik-header">
+    <div class="stolik-container stolik-header__inner visitor-header">
+      <a class="stolik-brand" href="index.html" aria-label="СТОЛИК — главная">
+        <picture>
+          <source media="(width &lt; 992px)" srcset="assets/branding/logo-36.svg" width="36" height="36">
+          <img src="assets/branding/logo-40.svg" width="40" height="40" alt="">
+        </picture>
+        СТОЛИК
+      </a>
+      <nav class="visitor-header__nav d-none d-lg-block" aria-label="Основная навигация">
+        <ul class="stolik-nav">
+          <li><a class="stolik-nav__link" href="index.html" aria-current="page">Бронирование</a></li>
+          <li><a class="stolik-nav__link" href="visitor/bookings.html">Мои брони</a></li>
+        </ul>
+      </nav>
+      <a class="visitor-staff d-none d-lg-inline-flex" href="admin/index.html"><img class="visitor-icon" src="assets/icons/lock.svg" alt="" aria-hidden="true"> Для сотрудников</a>
+      <button class="visitor-menu-button d-lg-none" type="button" aria-label="Открыть меню" aria-controls="visitor-menu" data-bs-toggle="offcanvas" data-bs-target="#visitor-menu">
+        <img class="visitor-icon" src="assets/icons/menu.svg" alt="" aria-hidden="true">
+      </button>
+    </div>
+  </header>
+  <div class="offcanvas offcanvas-start stolik-drawer visitor-drawer" id="visitor-menu" tabindex="-1" aria-labelledby="visitor-menu-title">
+    <div class="offcanvas-header">
+      <span class="stolik-brand" id="visitor-menu-title"><img src="assets/branding/logo-36.svg" width="36" height="36" alt=""> СТОЛИК</span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть меню"></button>
+    </div>
+    <nav class="offcanvas-body" aria-label="Основная навигация">
+      <ul class="stolik-nav">
+        <li><a class="stolik-nav__link" href="index.html" aria-current="page"><img class="visitor-icon" src="assets/icons/staff-drawer-calendar.svg" alt="" aria-hidden="true"> Бронирование</a></li>
+          <li><a class="stolik-nav__link" href="visitor/bookings.html"><img class="visitor-icon" src="assets/icons/mobile-drawer-bookings.svg" alt="" aria-hidden="true"> Мои брони</a></li>
+        <li><a class="stolik-nav__link" href="admin/index.html"><img class="visitor-icon" src="assets/icons/mobile-drawer-lock.svg" alt="" aria-hidden="true"> Для сотрудников</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="stolik-container visitor-main visitor-main--home">
+    <section class="visitor-hero" aria-labelledby="hero-title">
+      <div class="visitor-hero__content">
+        <h1 class="stolik-hero-title" id="hero-title">Забронируйте<br>столик</h1>
+        <p class="visitor-hero__intro"><span class="stolik-desktop-copy">Выберите время и место для вашего<br class="d-none d-xl-block"> визита в ресторан «Берёзка».</span><span class="stolik-mobile-copy">Выберите время и место для визита в ресторан «Берёзка».</span></p>
+        <p class="visitor-hero__address"><img class="visitor-icon" src="assets/icons/light-location.svg" alt="" aria-hidden="true"> Владимир, Большая Московская, 45</p>
+        <a class="stolik-button stolik-button--cream visitor-hero__action" href="visitor/index.html">Выбрать столик</a>
+      </div>
+      <picture>
+        <source media="(width &lt; 992px)" srcset="assets/images/home-mobile.jpg" width="354" height="231">
+        <img class="visitor-hero__photo" src="assets/images/home-desktop.jpg" width="704" height="480" alt="Интерьер ресторана «Берёзка» и сервированный стол">
+      </picture>
+    </section>
+    <section class="visitor-home-restaurant d-lg-none" aria-labelledby="home-restaurant-title">
+      <h2 class="stolik-heading" id="home-restaurant-title">Ресторан «Берёзка»</h2>
+      <p>Основной зал · столики на 2–8 гостей</p>
+      <p><img class="visitor-icon" src="assets/icons/feature-clock.svg" alt="" aria-hidden="true"> Длительность визита · от 1 до 3 часов</p>
+    </section>
+    <section class="visitor-benefits d-none d-lg-block" aria-labelledby="benefits-title">
+      <h2 class="stolik-heading" id="benefits-title">Найдите своё место</h2>
+      <p>Столик у окна, в центре зала или в тихой зоне.</p>
+      <ul class="row list-unstyled visitor-benefits__list">
+        <li class="col-md-4">
+          <div class="visitor-benefit">
+            <img class="visitor-icon" src="assets/icons/feature-plan.svg" alt="" aria-hidden="true">
+            <div>
+              <h3>Выбор по плану</h3>
+              <p>Посмотрите, где находится ваш столик.</p>
+            </div>
+          </div>
+        </li>
+        <li class="col-md-4">
+          <div class="visitor-benefit">
+            <img class="visitor-icon" src="assets/icons/feature-clock.svg" alt="" aria-hidden="true">
+            <div>
+              <h3>Гибкая длительность визита</h3>
+              <p>Выберите длительность от 1 до 3 часов.</p>
+            </div>
+          </div>
+        </li>
+        <li class="col-md-4">
+          <div class="visitor-benefit">
+            <img class="visitor-icon" src="assets/icons/feature-calendar.svg" alt="" aria-hidden="true">
+            <div>
+              <h3>Бронь под рукой</h3>
+              <p>Сохраните ссылку управления бронью.</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <div class="stolik-container visitor-footer-wrap">
+    <footer class="stolik-footer visitor-footer">
+      <a class="stolik-brand visitor-footer__brand" href="index.html" aria-label="СТОЛИК — главная">
+        <img src="assets/branding/logo-29.svg" width="29" height="29" alt="">
+        СТОЛИК
+      </a>
+      <span>Ресторан «Берёзка» · Владимир</span>
+      <a class="visitor-staff" href="admin/index.html">Для сотрудников</a>
+    </footer>
+  </div>
+</body>
+</html>

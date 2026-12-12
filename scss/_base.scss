@@ -1,0 +1,73 @@
+@use "sass:color";
+@use "tokens" as t;
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: t.$font-regular;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: t.$font-bold;
+  font-display: swap;
+}
+
+:root {
+  --bs-font-sans-serif: #{t.$font-family};
+  --bs-body-font-size: #{t.$text-size};
+  --bs-body-font-weight: #{t.$font-regular};
+  --bs-body-bg: #{t.$paper};
+  --bs-body-color: #{t.$ink};
+  --bs-border-color: #{t.$line};
+  --bs-link-color-rgb: #{color.channel(t.$brand-green, "red", $space: rgb)}, #{color.channel(t.$brand-green, "green", $space: rgb)}, #{color.channel(t.$brand-green, "blue", $space: rgb)};
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid t.$brand-green;
+  outline-offset: 2px;
+}
+
+.stolik-container {
+  width: 100%;
+  max-width: t.$content-width + 2 * t.$page-gutter;
+  margin-inline: auto;
+  padding-inline: t.$page-gutter;
+}
+
+.stolik-main {
+  padding-block: 20px;
+}
+
+.stolik-heading {
+  font-size: t.$title-mobile;
+  font-weight: t.$font-bold;
+}
+
+.stolik-hero-title {
+  font-size: t.$hero-title-mobile;
+  font-weight: t.$font-regular;
+}
+
+.stolik-caption {
+  font-size: t.$caption-size;
+  color: t.$muted;
+}
+
+@media (min-width: t.$desktop) {
+  .stolik-main {
+    padding-block: 34px;
+  }
+
+  .stolik-heading {
+    font-size: t.$title-desktop;
+  }
+
+  .stolik-hero-title {
+    font-size: t.$hero-title-desktop;
+  }
+}

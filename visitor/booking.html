@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="../assets/branding/logo-40.svg" type="image/svg+xml">
+  <title>Моя бронь — СТОЛИК</title>
+  <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <script defer src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/visitor.js"></script>
+</head>
+<body class="visitor-page" data-page="booking">
+  <header class="stolik-header">
+    <div class="stolik-container stolik-header__inner visitor-header">
+      <a class="stolik-brand" href="../index.html" aria-label="СТОЛИК — главная">
+        <picture>
+          <source media="(width &lt; 992px)" srcset="../assets/branding/logo-36.svg" width="36" height="36">
+          <img src="../assets/branding/logo-40.svg" width="40" height="40" alt="">
+        </picture>
+        СТОЛИК
+      </a>
+      <nav class="visitor-header__nav d-none d-lg-block" aria-label="Основная навигация">
+        <ul class="stolik-nav">
+          <li><a class="stolik-nav__link" href="../index.html">Бронирование</a></li>
+          <li><a class="stolik-nav__link" href="bookings.html" aria-current="page">Мои брони</a></li>
+        </ul>
+      </nav>
+      <a class="visitor-staff d-none d-lg-inline-flex" href="../admin/index.html"><img class="visitor-icon" src="../assets/icons/lock.svg" alt="" aria-hidden="true"> Для сотрудников</a>
+      <button class="visitor-menu-button d-lg-none" type="button" aria-label="Открыть меню" aria-controls="visitor-menu" data-bs-toggle="offcanvas" data-bs-target="#visitor-menu">
+        <img class="visitor-icon" src="../assets/icons/menu.svg" alt="" aria-hidden="true">
+      </button>
+    </div>
+  </header>
+  <div class="offcanvas offcanvas-start stolik-drawer visitor-drawer" id="visitor-menu" tabindex="-1" aria-labelledby="visitor-menu-title">
+    <div class="offcanvas-header">
+      <span class="stolik-brand" id="visitor-menu-title"><img src="../assets/branding/logo-36.svg" width="36" height="36" alt=""> СТОЛИК</span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть меню"></button>
+    </div>
+    <nav class="offcanvas-body" aria-label="Основная навигация">
+      <ul class="stolik-nav">
+        <li><a class="stolik-nav__link" href="../index.html"><img class="visitor-icon" src="../assets/icons/staff-drawer-calendar.svg" alt="" aria-hidden="true"> Бронирование</a></li>
+          <li><a class="stolik-nav__link" href="bookings.html" aria-current="page"><img class="visitor-icon" src="../assets/icons/mobile-drawer-bookings.svg" alt="" aria-hidden="true"> Мои брони</a></li>
+        <li><a class="stolik-nav__link" href="../admin/index.html"><img class="visitor-icon" src="../assets/icons/mobile-drawer-lock.svg" alt="" aria-hidden="true"> Для сотрудников</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="stolik-container visitor-main">
+    <div class="visitor-intro visitor-intro--back">
+      <a class="visitor-back" href="bookings.html" data-return><img class="visitor-icon" src="../assets/icons/arrow-back.svg" alt="" aria-hidden="true"> К моим бронированиям</a>
+      <div>
+        <h1 class="stolik-heading">Моя бронь</h1>
+        <p>Предстоящий визит в ресторан «Берёзка».</p>
+      </div>
+      
+    </div>
+    <div class="visitor-booking-grid">
+      <section class="stolik-card visitor-booking-card" aria-labelledby="booking-number">
+        <div class="visitor-booking-banner">
+          <span class="visitor-booking-banner__icon"><img class="visitor-icon" src="../assets/icons/booking-ticket.svg" alt="" aria-hidden="true"></span>
+          <div>
+            <span>Номер брони</span>
+            <h2 id="booking-number" data-booking-number>BR-00427</h2>
+          </div>
+          <span class="stolik-status" data-booking-status><img class="visitor-icon" src="../assets/icons/check-status.svg" alt="" aria-hidden="true"> <span>Подтверждена</span></span>
+        </div>
+        <dl class="visitor-facts">
+          <div class="visitor-facts__row">
+            <dt><img class="visitor-icon" src="../assets/icons/location.svg" alt="" aria-hidden="true"> Зал</dt>
+            <dd data-visit="hall">Основной зал</dd>
+          </div>
+          <div class="visitor-facts__row">
+            <dt><img class="visitor-icon" src="../assets/icons/table.svg" alt="" aria-hidden="true"> Столик</dt>
+            <dd data-visit="table">№3 · у окна</dd>
+          </div>
+          <div class="visitor-facts__row">
+            <dt><img class="visitor-icon" src="../assets/icons/guests.svg" alt="" aria-hidden="true"> Гости</dt>
+            <dd data-visit="guests">2 гостя</dd>
+          </div>
+          <div class="visitor-facts__row">
+            <dt><img class="visitor-icon" src="../assets/icons/calendar.svg" alt="" aria-hidden="true"> Дата</dt>
+            <dd data-visit="date">Сб, 30 января 2027</dd>
+          </div>
+          <div class="visitor-facts__row">
+            <dt><img class="visitor-icon" src="../assets/icons/clock.svg" alt="" aria-hidden="true"> Время</dt>
+            <dd data-visit="time">19:00–21:00</dd>
+          </div>
+        </dl>
+        <p class="visitor-booking-duration d-lg-none">Продолжительность визита · <span data-visit="duration">2 часа</span></p>
+        <div class="visitor-booking-actions stolik-mobile-actions">
+          <a class="stolik-button" href="index.html" id="edit-booking"><img class="visitor-icon" src="../assets/icons/edit-white.svg" alt="" aria-hidden="true"> Изменить бронь</a>
+          <button class="stolik-button stolik-button--danger" type="button" id="cancel-booking" data-bs-toggle="modal" data-bs-target="#cancel-dialog">Отменить бронь</button>
+        </div>
+      </section>
+      <aside class="stolik-card restaurant-card" aria-labelledby="restaurant-title">
+        <picture>
+          <source media="(width &lt; 576px)" srcset="../assets/images/booking-mobile.jpg" width="354" height="153">
+          <img class="restaurant-card__photo" src="../assets/images/booking-desktop.jpg" width="465" height="327" alt="Накрытый стол в основном зале ресторана «Берёзка»">
+        </picture>
+        <div class="restaurant-card__details">
+          <h2 id="restaurant-title">Ресторан «Берёзка»</h2>
+          <p><img class="visitor-icon" src="../assets/icons/restaurant-location.svg" alt="" aria-hidden="true"> Владимир, Большая Московская, 45</p>
+        </div>
+      </aside>
+    </div>
+    <div class="modal fade" id="cancel-dialog" tabindex="-1" aria-labelledby="cancel-title" aria-describedby="cancel-description">
+      <div class="modal-dialog modal-dialog-centered stolik-dialog stolik-cancel-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title" id="cancel-title">Отменить бронирование?</h2>
+          </div>
+          <div class="modal-body" id="cancel-description">
+            <p class="stolik-cancel-number">Бронь <span data-booking-number>BR-00427</span></p>
+            <p class="stolik-cancel-date" id="cancel-visit-date">Сб, 30 января · 19:00–21:00</p>
+            <p class="stolik-cancel-body">После отмены столик снова станет доступен.</p>
+            <p class="stolik-field-error" id="cancel-error" role="alert" hidden></p>
+          </div>
+          <div class="modal-footer">
+            <button class="stolik-button stolik-button--secondary" type="button" data-bs-dismiss="modal">Оставить бронь</button>
+            <button class="stolik-button stolik-button--danger" type="button" id="cancel-confirm">Отменить бронь</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="stolik-container visitor-footer-wrap">
+    <footer class="stolik-footer visitor-footer">
+      <a class="stolik-brand visitor-footer__brand" href="../index.html" aria-label="СТОЛИК — главная">
+        <img src="../assets/branding/logo-29.svg" width="29" height="29" alt="">
+        СТОЛИК
+      </a>
+      <span>Ресторан «Берёзка» · Владимир</span>
+      <a class="visitor-staff" href="../admin/index.html">Для сотрудников</a>
+    </footer>
+  </div>
+</body>
+</html>

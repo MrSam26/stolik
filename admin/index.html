@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="../assets/branding/logo-40.svg" type="image/svg+xml">
+  <title>Вход администратора — СТОЛИК</title>
+  <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <script defer src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/admin.js"></script>
+</head>
+<body class="admin-page" data-admin-page="login">
+  <header class="stolik-header stolik-header--staff">
+    <div class="stolik-container stolik-header__inner admin-header">
+      <div class="admin-header__brand">
+        <a class="stolik-brand" href="../index.html" aria-label="СТОЛИК — гостевая часть">
+          <picture><source media="(width &lt; 992px)" srcset="../assets/branding/logo-36.svg" width="36" height="36"><img src="../assets/branding/logo-40.svg" width="40" height="40" alt=""></picture>
+          СТОЛИК
+        </a>
+        <span class="admin-header__title">Панель администратора</span>
+      </div>
+      <a class="admin-header__guest" href="../index.html"><img class="admin-icon" src="../assets/icons/staff-back-light.svg" alt="" aria-hidden="true"> К бронированию</a>
+    </div>
+  </header>
+  <main class="stolik-container admin-main admin-main--login">
+    <div class="admin-login-intro d-lg-none">
+      <h1 class="stolik-heading" id="admin-login-mobile-title">Вход администратора</h1>
+      <p>Управление бронями ресторана «Берёзка».</p>
+    </div>
+    <section class="stolik-card admin-login" aria-label="Форма входа администратора">
+      <div class="admin-login__body">
+        <img class="admin-icon" src="../assets/icons/staff-login-logo.svg" alt="" aria-hidden="true">
+        <h1 class="stolik-heading d-none d-lg-block" id="admin-login-title">Вход администратора</h1>
+        <p class="d-none d-lg-block">Управление бронями ресторана «Берёзка».</p>
+        <form class="admin-login__form" id="admin-login-form" action="journal.html">
+            <div class="admin-field">
+              <div class="admin-field__label">
+                <label class="stolik-label" for="admin-email">Электронная почта</label>
+              </div>
+              <div class="stolik-field stolik-field--with-icon">
+                <img class="admin-icon stolik-field__icon" src="../assets/icons/mail.svg" alt="" aria-hidden="true">
+                <input class="stolik-input" id="admin-email" type="email" value="admin@example.com" autocomplete="off" required>
+              </div>
+            </div>
+            <div class="admin-field">
+              <div class="admin-field__label">
+                <label class="stolik-label" for="admin-password">Пароль</label>
+              </div>
+              <div class="stolik-field stolik-field--with-icon">
+                <img class="admin-icon stolik-field__icon" src="../assets/icons/lock.svg" alt="" aria-hidden="true">
+                <input class="stolik-input" id="admin-password" type="password" value="demo2027" autocomplete="off" aria-describedby="admin-login-note" required>
+                <button class="admin-password-toggle" type="button" aria-controls="admin-password" aria-pressed="false" aria-label="Показать пароль"><img class="admin-icon" src="../assets/icons/eye.svg" alt="" aria-hidden="true"></button>
+              </div>
+            </div>
+          <button class="stolik-button w-100" type="submit">Войти</button>
+        </form>
+        <p class="stolik-field-error" id="admin-login-error" role="alert" hidden></p>
+        <p class="admin-login__note" id="admin-login-note"><img class="admin-icon" src="../assets/icons/staff-login-lock.svg" alt="" aria-hidden="true"> Демонстрационный вход без защиты</p>
+      </div>
+      <img class="admin-login__photo" src="../assets/images/staff-login.jpg" width="523" height="630" alt="Накрытый стол в основном зале ресторана «Берёзка»">
+    </section>
+  </main>
+  <div class="stolik-container">
+    <footer class="stolik-footer admin-footer">
+      <a class="stolik-brand admin-footer__brand" href="../index.html" aria-label="СТОЛИК — гостевая часть">
+          <img src="../assets/branding/logo-29.svg" width="29" height="29" alt="">
+          СТОЛИК
+        </a>
+      <span>Ресторан «Берёзка» · рабочее место</span>
+      <a href="../index.html">Гостевая часть</a>
+    </footer>
+  </div>
+</body>
+</html>

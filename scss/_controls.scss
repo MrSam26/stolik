@@ -1,0 +1,181 @@
+@use "tokens" as t;
+
+.stolik-button {
+  --stolik-button-bg: #{t.$brand-dark};
+  --stolik-button-color: #{t.$white};
+  --stolik-button-border: #{t.$brand-dark};
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: t.$gap-small;
+  min-height: var(--stolik-button-height, #{t.$button-height});
+  padding-inline: 22px;
+  border: 1px solid var(--stolik-button-border);
+  border-radius: t.$radius-button;
+  background: var(--stolik-button-bg);
+  color: var(--stolik-button-color);
+  font-size: t.$text-size;
+  font-weight: t.$font-bold;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--stolik-button-color);
+  }
+
+  &:disabled {
+    --stolik-button-bg: #{t.$neutral-bg};
+    --stolik-button-color: #{t.$muted};
+    --stolik-button-border: #{t.$neutral-bg};
+
+    cursor: not-allowed;
+  }
+}
+
+.stolik-button--secondary {
+  --stolik-button-bg: #{t.$surface};
+  --stolik-button-color: #{t.$brand-dark};
+  --stolik-button-border: #{t.$control-border};
+}
+
+.stolik-button--cream {
+  --stolik-button-bg: #{t.$cream};
+  --stolik-button-color: #{t.$brand-dark};
+  --stolik-button-border: #{t.$cream};
+}
+
+.stolik-button--tinted {
+  --stolik-button-bg: #{t.$success-bg};
+  --stolik-button-color: #{t.$brand-dark};
+  --stolik-button-border: #{t.$success-bg};
+}
+
+.stolik-button--danger {
+  --stolik-button-bg: #{t.$surface};
+  --stolik-button-color: #{t.$danger};
+  --stolik-button-border: #{t.$danger-border};
+}
+
+.stolik-field {
+  position: relative;
+}
+
+.stolik-label {
+  display: block;
+  font-size: t.$label-size;
+  font-weight: t.$font-bold;
+}
+
+.stolik-input,
+.stolik-select {
+  display: block;
+  width: 100%;
+  min-height: var(--stolik-field-height, #{t.$field-height});
+  padding-inline: 12px;
+  border: 1px solid t.$control-border;
+  border-radius: t.$radius-input;
+  background-color: t.$surface;
+  color: t.$ink;
+  font: inherit;
+
+  &[aria-invalid="true"] {
+    border-color: t.$danger;
+  }
+}
+
+.stolik-select {
+  appearance: none;
+  padding-inline-end: 36px;
+  background-image: url("../assets/icons/chevron-down.svg");
+  background-position: right 19px center;
+  background-repeat: no-repeat;
+  background-size: 8px 4px;
+}
+
+.stolik-field__icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 14px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.stolik-field--with-icon :is(.stolik-input, .stolik-select) {
+  padding-inline-start: 39px;
+}
+
+.stolik-field-error {
+  color: t.$danger;
+  font-size: t.$caption-size;
+}
+
+.stolik-time-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$gap-small;
+}
+
+.stolik-time-slot {
+  inline-size: t.$time-slot-width;
+  min-block-size: t.$field-height;
+  border: 1px solid t.$control-border;
+  border-radius: t.$radius-button;
+  background: t.$surface;
+  color: t.$brand-dark;
+  font-size: t.$label-size;
+  font-weight: t.$font-bold;
+
+  &[aria-pressed="true"] {
+    border-color: t.$brand-dark;
+    background: t.$brand-dark;
+    color: t.$white;
+  }
+}
+
+.stolik-status {
+  --stolik-status-bg: #{t.$success-bg};
+  --stolik-status-color: #{t.$success-ink};
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 24px;
+  padding-inline: 10px;
+  border-radius: 100px;
+  background: var(--stolik-status-bg);
+  color: var(--stolik-status-color);
+  font-size: 11px;
+  font-weight: t.$font-bold;
+  white-space: nowrap;
+}
+
+.stolik-status--table {
+  min-height: 26px;
+  font-size: 12px;
+}
+
+.stolik-status--occupied,
+.stolik-status--completed {
+  --stolik-status-bg: #{t.$neutral-bg};
+  --stolik-status-color: #{t.$neutral-ink};
+}
+
+.stolik-status--selected {
+  --stolik-status-bg: #{t.$brand-green};
+  --stolik-status-color: #{t.$white};
+}
+
+.stolik-status--cancelled {
+  --stolik-status-bg: #{t.$cancelled-bg};
+  --stolik-status-color: #{t.$danger};
+}
+
+.stolik-step {
+  --stolik-status-color: #{t.$brand-green};
+
+  min-width: 104px;
+  min-height: 29px;
+  font-size: 12px;
+}

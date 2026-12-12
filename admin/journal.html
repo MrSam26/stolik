@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="../assets/branding/logo-40.svg" type="image/svg+xml">
+  <title>Бронирования — СТОЛИК</title>
+  <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <script defer src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/admin.js"></script>
+</head>
+<body class="admin-page" data-admin-page="journal">
+  <header class="stolik-header stolik-header--staff">
+    <div class="stolik-container stolik-header__inner admin-header">
+      <div class="admin-header__brand">
+        <a class="stolik-brand" href="journal.html" aria-label="СТОЛИК — панель администратора">
+          <picture><source media="(width &lt; 992px)" srcset="../assets/branding/logo-36.svg" width="36" height="36"><img src="../assets/branding/logo-40.svg" width="40" height="40" alt=""></picture>
+          СТОЛИК
+        </a>
+        <span class="admin-header__title">Панель администратора</span>
+      </div>
+      <button class="admin-header__menu" id="admin-menu-toggle" type="button" aria-label="Открыть меню администратора" aria-controls="admin-menu" data-bs-toggle="offcanvas" data-bs-target="#admin-menu">
+          <span class="admin-header__identity"><img class="admin-icon" src="../assets/icons/staff-header-user.svg" alt="" aria-hidden="true"> Администратор</span><span class="admin-header__staff d-lg-none">Для сотрудников</span>
+          <img class="admin-icon d-none d-lg-block" src="../assets/icons/staff-header-menu.svg" alt="" aria-hidden="true"><img class="admin-icon d-lg-none" src="../assets/icons/menu.svg" alt="" aria-hidden="true">
+        </button>
+    </div>
+  </header>
+  <div class="offcanvas offcanvas-start stolik-drawer stolik-drawer--staff admin-drawer" id="admin-menu" tabindex="-1" aria-labelledby="admin-menu-label">
+    <div class="offcanvas-header">
+      <span class="visually-hidden" id="admin-menu-label">Меню администратора</span>
+      <a class="stolik-brand" href="journal.html" aria-label="СТОЛИК — панель администратора">
+          <img src="../assets/branding/logo-39.svg" width="39" height="39" alt="">
+          СТОЛИК
+        </a>
+      <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Закрыть меню"></button>
+    </div>
+    <div class="offcanvas-body">
+      <nav aria-label="Меню администратора">
+        <ul class="stolik-nav">
+          <li><a class="stolik-nav__link" href="journal.html" aria-current="page"><img class="admin-icon" src="../assets/icons/staff-drawer-calendar.svg" alt="" aria-hidden="true"> Бронирования</a></li>
+          <li><a class="stolik-nav__link" href="plan.html"><img class="admin-icon" src="../assets/icons/staff-drawer-plan.svg" alt="" aria-hidden="true"> План зала</a></li>
+          <li><a class="stolik-nav__link" href="create.html"><img class="admin-icon" src="../assets/icons/staff-drawer-plus.svg" alt="" aria-hidden="true"> Создать бронь</a></li>
+        </ul>
+      </nav>
+      <div class="admin-drawer__account">
+        <div class="admin-drawer__profile">
+          <span class="admin-drawer__avatar"><img class="admin-icon" src="../assets/icons/staff-drawer-user.svg" alt="" aria-hidden="true"></span>
+          <div><strong>Администратор</strong><p>Ресторан «Берёзка»</p></div>
+        </div>
+        <a class="admin-drawer__logout" href="index.html"><img class="admin-icon" src="../assets/icons/logout.svg" alt="" aria-hidden="true"> Выйти</a>
+      </div>
+    </div>
+  </div>
+  <main class="stolik-container admin-main">
+    <div class="admin-workspace">
+      <nav class="admin-sidebar" aria-label="Разделы панели администратора">
+        <ul class="stolik-nav stolik-nav--sidebar">
+          <li><a class="stolik-nav__link" href="journal.html" aria-current="page"><img class="admin-icon" src="../assets/icons/staff-nav-calendar.svg" alt="" aria-hidden="true"> Бронирования</a></li>
+          <li><a class="stolik-nav__link" href="plan.html"><img class="admin-icon" src="../assets/icons/staff-nav-plan.svg" alt="" aria-hidden="true"> План зала</a></li>
+          <li><a class="stolik-nav__link" href="create.html"><img class="admin-icon" src="../assets/icons/staff-nav-plus.svg" alt="" aria-hidden="true"> Создать бронь</a></li>
+        </ul>
+      </nav>
+      <div class="admin-workspace__content">
+        <div class="admin-intro">
+          <div>
+            <h1 class="stolik-heading"><span class="stolik-desktop-copy">Бронирования</span><span class="stolik-mobile-copy">Журнал бронирований</span></h1>
+            <p>Управление бронями и загрузкой зала.</p>
+          </div>
+          <div class="stolik-mobile-actions"><a class="stolik-button admin-create-cta" href="create.html"><img class="admin-icon" src="../assets/icons/plus-white.svg" alt="" aria-hidden="true"> Создать бронь</a></div>
+        </div>
+        <dl class="admin-journal-stats">
+          <div class="stolik-card"><dt>Брони на дату</dt><dd id="journal-count">4</dd></div>
+          <div class="stolik-card"><dt>Гости по броням</dt><dd id="journal-guests">16</dd></div>
+          <div class="stolik-card"><dt>С бронью на 19:00–21:00</dt><dd id="journal-occupied">4 из 9</dd></div>
+        </dl>
+        <div class="admin-journal-grid">
+          <section class="stolik-card admin-journal-results" aria-labelledby="admin-journal-caption">
+            <h2 class="visually-hidden" id="admin-journal-caption">Журнал бронирований</h2>
+            <div class="admin-journal-filters">
+            <div class="admin-field admin-journal-mobile-date d-lg-none">
+              <div class="admin-field__label"><label class="stolik-label" for="journal-date">Дата</label></div>
+              <div class="stolik-field stolik-field--with-icon">
+                <img class="admin-icon stolik-field__icon" src="../assets/icons/calendar.svg" alt="" aria-hidden="true">
+                <select class="stolik-select" id="journal-date"><option value="2027-01-30">Сб, 30 янв.</option></select>
+              </div>
+            </div>
+            <div class="admin-field admin-journal-search">
+              <div class="admin-field__label">
+                <label class="stolik-label" for="journal-search">Поиск брони</label>
+              </div>
+              <div class="stolik-field stolik-field--with-icon">
+                <img class="admin-icon stolik-field__icon" src="../assets/icons/search.svg" alt="" aria-hidden="true">
+                <input class="stolik-input" type="search" id="journal-search" placeholder="Имя, телефон или номер" autocomplete="off">
+              </div>
+            </div>
+            <div class="admin-field">
+              <div class="admin-field__label">
+                <label class="stolik-label" for="journal-status">Статус</label>
+              </div>
+              <div class="stolik-field">
+                <select class="stolik-select" id="journal-status"><option value="">Все статусы</option></select>
+              </div>
+            </div>
+            </div>
+            <div class="stolik-plan-switch admin-journal-dates" role="group" aria-label="Фильтр по дате">
+              <button type="button" data-date-scope="selected" aria-pressed="true" id="journal-date-choice">30 января</button>
+              <select class="stolik-select" id="journal-desktop-date" aria-label="Дата бронирования" hidden></select>
+              <button type="button" data-date-scope="all" aria-pressed="false">Все даты</button>
+            </div>
+            <div class="table-responsive admin-table-scroll">
+              <table class="admin-journal-table">
+                <caption class="visually-hidden">Список бронирований</caption>
+                <colgroup><col><col><col><col><col></colgroup>
+                <thead>
+                  <tr><th scope="col">Гость / бронь</th><th scope="col">Время</th><th scope="col">Столик</th><th scope="col">Статус</th><th scope="col"><span class="visually-hidden">Открыть</span></th></tr>
+                </thead>
+                <tbody id="journal-records"></tbody>
+              </table>
+            </div>
+            <ul class="list-unstyled admin-journal-cards d-lg-none" id="journal-cards"></ul>
+            <p class="visually-hidden" id="journal-announcement" role="status"></p>
+          </section>
+          <section class="stolik-card admin-journal-plan" aria-labelledby="admin-journal-plan-heading">
+            <h2 class="stolik-card__title" id="admin-journal-plan-heading">План зала</h2>
+            <p id="journal-plan-period">Сб, 30 января 2027 · 19:00–21:00 · 2 часа</p>
+            <div class="stolik-plan stolik-plan--interactive stolik-plan--journal" id="journal-floor" aria-label="Компактный план основного зала"></div>
+            <ul class="list-unstyled admin-plan-legend" aria-label="Легенда плана">
+              <li><span class="stolik-status stolik-status--table"><img class="admin-icon" src="../assets/icons/check-status.svg" alt="" aria-hidden="true"> Свободен</span></li>
+              <li><span class="stolik-status stolik-status--table stolik-status--occupied"><img class="admin-icon" src="../assets/icons/lock-occupied.svg" alt="" aria-hidden="true"> Занят</span></li>
+            </ul>
+          </section>
+        </div>
+        <template id="journal-card">
+          <li>
+            <details class="stolik-card admin-journal-card">
+              <summary>
+                <strong data-card="number"></strong>
+                <span class="admin-journal-card__guest" data-card="compact"></span>
+                <span class="stolik-status admin-badge"><img class="admin-icon" src="../assets/icons/check-status.svg" alt="" aria-hidden="true"> <span>Подтверждена</span></span>
+                <img class="admin-icon admin-journal-card__chevron" src="../assets/icons/chevron-right.svg" alt="" aria-hidden="true">
+              </summary>
+              <div class="admin-journal-card__details">
+                <p><img class="admin-icon" src="../assets/icons/clock.svg" alt="" aria-hidden="true"> <span data-card="time"></span></p>
+                <p><img class="admin-icon" src="../assets/icons/table.svg" alt="" aria-hidden="true"> <span data-card="table"></span></p>
+                <p><img class="admin-icon" src="../assets/icons/user.svg" alt="" aria-hidden="true"> <strong data-card="guest"></strong></p>
+                <p><img class="admin-icon" src="../assets/icons/phone.svg" alt="" aria-hidden="true"> <span data-card="phone"></span></p>
+              </div>
+              <a class="stolik-button stolik-button--secondary admin-journal-card__link" href="booking.html">Открыть бронь</a>
+            </details>
+          </li>
+        </template>
+        <template id="journal-row">
+          <tr>
+            <td><strong data-record="guest"></strong><small data-record="number"></small></td>
+            <td><strong data-record="time"></strong></td>
+            <td><strong data-record="table"></strong><small data-record="capacity"></small></td>
+            <td><span class="stolik-status admin-badge"><img class="admin-icon" src="../assets/icons/check-status.svg" alt="" aria-hidden="true"> <span>Подтверждена</span></span></td>
+            <td><a class="admin-journal-link" href="booking.html"><img class="admin-icon" src="../assets/icons/chevron-right.svg" alt="" aria-hidden="true"></a></td>
+          </tr>
+        </template>
+      </div>
+    </div>
+  </main>
+  <div class="stolik-container">
+    <footer class="stolik-footer admin-footer">
+      <a class="stolik-brand admin-footer__brand" href="../index.html" aria-label="СТОЛИК — гостевая часть">
+          <img src="../assets/branding/logo-29.svg" width="29" height="29" alt="">
+          СТОЛИК
+        </a>
+      <span>Ресторан «Берёзка» · рабочее место</span>
+      <a href="../index.html">Гостевая часть</a>
+    </footer>
+  </div>
+</body>
+</html>

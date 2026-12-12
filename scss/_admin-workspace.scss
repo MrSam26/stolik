@@ -1,0 +1,504 @@
+@use "tokens" as t;
+
+.admin-journal-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+
+  .stolik-card {
+    min-height: 79px;
+    padding: 10px 15px;
+  }
+
+  dt {
+    color: t.$muted;
+    font-size: t.$label-size;
+    font-weight: t.$font-regular;
+    line-height: 18px;
+  }
+
+  dd {
+    margin: 3px 0 0;
+    font-size: 26px;
+    font-weight: t.$font-bold;
+    line-height: 31px;
+  }
+}
+
+.admin-journal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.admin-journal-results {
+  min-width: 0;
+  min-height: 478px;
+  padding: 13px clamp(12px, 1.32vw, 19px) 24px;
+
+  input::placeholder {
+    color: t.$ink;
+    opacity: 1;
+  }
+}
+
+.admin-journal-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 349fr) minmax(0, 222fr);
+  gap: 13px;
+}
+
+#journal-date,
+#journal-desktop-date {
+  padding-inline-end: 27px;
+  background-position: right 13px center;
+}
+
+.admin-journal-dates {
+  width: min(232px, 100%);
+  min-height: 37px;
+  gap: 2px;
+  margin-top: 18px;
+  padding: 2px;
+
+  select {
+    --stolik-field-height: 31px;
+
+    width: 61%;
+    min-width: 0;
+  }
+
+  button {
+    flex: 1;
+    min-height: 31px;
+
+    &:first-child {
+      flex: 122;
+    }
+
+    &:last-child {
+      flex: 102;
+    }
+  }
+}
+
+.admin-table-scroll {
+  position: relative;
+  max-width: 100%;
+  margin-top: 22px;
+}
+
+.admin-journal-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+
+  col:nth-child(1) { width: 29.62%; }
+  col:nth-child(2) { width: 19.01%; }
+  col:nth-child(3) { width: 16.78%; }
+  col:nth-child(4) { width: 28.5%; }
+
+  :is(th, td) {
+    padding-inline: 12px 4px;
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  th {
+    height: 39px;
+    background: t.$tab-bg;
+    color: t.$muted;
+    font-size: t.$caption-size;
+
+    &:first-child { border-radius: 5px 0 0 5px; }
+    &:last-child { border-radius: 0 5px 5px 0; }
+  }
+
+  td {
+    height: 61px;
+    line-height: 17px;
+
+    &:nth-child(2),
+    &:nth-child(3) {
+      font-size: t.$label-size;
+    }
+
+    &:last-child {
+      padding: 0;
+    }
+  }
+
+  tr:not(:last-child) td {
+    border-bottom: 1px solid t.$line;
+  }
+
+  td strong {
+    display: block;
+  }
+
+  small {
+    display: block;
+    margin-top: 4px;
+    color: t.$muted;
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  .admin-badge {
+    gap: 4px;
+    min-width: 109px;
+    padding-inline: 8px 3px;
+  }
+
+  .admin-journal-empty {
+    padding: 12px;
+    color: t.$muted;
+  }
+}
+
+.admin-journal-link {
+  display: grid;
+  width: 100%;
+  min-height: 40px;
+  place-items: center;
+}
+
+.admin-journal-plan {
+  min-height: 478px;
+  padding: 13px 18px 22px;
+
+  h2 {
+    margin: 0;
+    line-height: 30px;
+  }
+
+  > p {
+    margin: 5px 0 14px;
+    color: t.$muted;
+    font-size: t.$label-size;
+    line-height: 25px;
+  }
+}
+
+.admin-plan-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 18px 0 0;
+
+  .stolik-status {
+    padding-inline: 10px 6px;
+  }
+}
+
+.admin-plan-card {
+  min-height: 600px;
+  margin-top: 26px;
+  padding: 15px clamp(13px, 1.53vw, 22px) 21px clamp(13px, 1.46vw, 21px);
+}
+
+.admin-plan-filters,
+.admin-plan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px 16px;
+}
+
+.admin-plan-filter-fields {
+  display: grid;
+  gap: 12px 16px;
+}
+
+.admin-plan-interval {
+  align-self: end;
+  margin: 0;
+  padding-bottom: 2px;
+  font-size: t.$label-size;
+  font-weight: t.$font-bold;
+  line-height: 17px;
+}
+
+.admin-plan-grid {
+  margin-top: 19px;
+
+  .admin-plan-legend {
+    margin-top: 21px;
+  }
+}
+
+.admin-plan-selection {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+
+  .stolik-button {
+    --stolik-button-height: 49px;
+  }
+}
+
+.admin-plan-table {
+  display: flex;
+  min-height: 82px;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 16px;
+
+  img {
+    margin-top: 3px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: t.$font-bold;
+    line-height: 19px;
+  }
+
+  p {
+    margin: 9px 0 0;
+    color: t.$muted;
+    font-size: t.$caption-size;
+    line-height: 16px;
+  }
+}
+
+@media (min-width: 576px) {
+  .admin-plan-filter-fields {
+    max-width: 660px;
+    grid-template-columns: minmax(0, 284fr) minmax(0, 166fr) minmax(0, 178fr);
+  }
+}
+
+@media (min-width: 1160px) {
+  .admin-journal-grid {
+    grid-template-columns: minmax(0, 624fr) minmax(0, 422fr);
+  }
+
+  .admin-plan-filters,
+  .admin-plan-grid {
+    grid-template-columns: minmax(0, 715fr) minmax(0, 286fr);
+  }
+
+  .admin-plan-interval {
+    padding-bottom: 16px;
+  }
+}
+
+@media (max-width: 460px) {
+  .admin-journal-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+@media (width < t.$desktop) {
+  .admin-journal-stats,
+  .admin-journal-plan,
+  .admin-table-scroll,
+  .admin-journal-dates,
+  [data-admin-page="journal"] .admin-intro p {
+    display: none;
+  }
+
+  .admin-journal-grid {
+    display: block;
+    margin-top: 15px;
+  }
+
+  .admin-journal-results {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .admin-journal-filters {
+    grid-template-columns: minmax(0, 180fr) minmax(0, 163fr);
+    gap: 12px 11px;
+
+    .stolik-select { --stolik-field-height: 41px; }
+
+    > .admin-field:last-child {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
+  .admin-journal-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    .admin-field__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .stolik-input { --stolik-field-height: 43px; }
+  }
+
+  .admin-journal-cards {
+    display: grid;
+    gap: 13px;
+    margin: 16px 0 0;
+  }
+
+  .admin-journal-card {
+    display: block;
+    padding: 9px 9px 12px;
+    font-size: 13px;
+
+    summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      align-items: center;
+      gap: 5px 8px;
+      min-height: 68px;
+      padding: 2px 4px 2px;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker { display: none; }
+
+      > strong {
+        color: t.$ink;
+        font-size: 15px;
+        line-height: 18px;
+      }
+    }
+
+    .admin-badge {
+      min-height: 26px;
+      padding-inline: 7px 5px;
+      font-size: 12px;
+    }
+
+    &[open] summary {
+      min-height: 37px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: t.$success-bg;
+    }
+
+    &[open] :is(.admin-journal-card__chevron, .admin-journal-card__guest) { display: none; }
+  }
+
+  .admin-journal-card__guest {
+    grid-row: 2;
+    color: t.$muted;
+  }
+
+  .admin-journal-card__chevron {
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: end;
+    margin-inline-end: 10px;
+  }
+
+  .admin-journal-card__details {
+    display: grid;
+    gap: 2px;
+    margin: 3px 4px 0;
+    padding-inline: 3px;
+    color: t.$muted;
+    line-height: 16px;
+
+    p {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+
+    img {
+      width: 13px;
+      height: 13px;
+      object-fit: contain;
+    }
+
+    strong { color: t.$ink; }
+  }
+
+  .admin-journal-card__link {
+    --stolik-button-height: 40px;
+
+    display: flex;
+    margin: 3px 4px 0;
+    font-size: 14px;
+  }
+
+  .admin-journal-cards__empty {
+    padding: 14px;
+    border-radius: t.$radius-card;
+    background: t.$surface;
+    color: t.$muted;
+  }
+
+  [data-admin-page="journal"] .admin-create-cta {
+    margin: 0;
+  }
+
+  [data-admin-page="plan"] .admin-create-cta { display: none; }
+
+  .admin-plan-card {
+    min-height: 0;
+    margin-top: 16px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .admin-plan-filters {
+    gap: 7px;
+  }
+
+  .admin-plan-filter-fields {
+    max-width: none;
+    grid-template-columns: minmax(0, 170fr) minmax(0, 172fr);
+    gap: 5px 12px;
+
+    .stolik-select { --stolik-field-height: 40px; }
+
+    > :first-child {
+      grid-column: 1 / -1;
+
+      .stolik-select { --stolik-field-height: 42px; }
+    }
+  }
+
+  .admin-plan-interval { padding-bottom: 0; }
+
+  .admin-plan-grid {
+    margin-top: 14px;
+    gap: 14px;
+
+    .admin-plan-legend { margin-top: 14px; }
+  }
+
+  .admin-plan-table {
+    min-height: 63px;
+    padding: 10px 15px;
+
+    h2 { font-size: 15px; line-height: 18px; }
+
+    p { margin-top: 4px; }
+  }
+
+  .admin-plan-selection > .stolik-mobile-actions {
+    margin: 0;
+
+    > .stolik-button { --stolik-button-height: 48px; }
+  }
+
+  .stolik-plan--staff .stolik-table {
+    --stolik-table-width: clamp(58px, 18.2vw, 71px);
+    --stolik-table-wide-width: clamp(70px, 22.05vw, 86px);
+  }
+}

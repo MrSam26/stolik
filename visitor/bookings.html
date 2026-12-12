@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="../assets/branding/logo-40.svg" type="image/svg+xml">
+  <title>Мои бронирования — СТОЛИК</title>
+  <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <script defer src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/visitor.js"></script>
+</head>
+<body class="visitor-page" data-page="bookings">
+  <header class="stolik-header">
+    <div class="stolik-container stolik-header__inner visitor-header">
+      <a class="stolik-brand" href="../index.html" aria-label="СТОЛИК — главная">
+        <picture>
+          <source media="(width &lt; 992px)" srcset="../assets/branding/logo-36.svg" width="36" height="36">
+          <img src="../assets/branding/logo-40.svg" width="40" height="40" alt="">
+        </picture>
+        СТОЛИК
+      </a>
+      <nav class="visitor-header__nav d-none d-lg-block" aria-label="Основная навигация">
+        <ul class="stolik-nav">
+          <li><a class="stolik-nav__link" href="../index.html">Бронирование</a></li>
+          <li><a class="stolik-nav__link" href="bookings.html" aria-current="page">Мои брони</a></li>
+        </ul>
+      </nav>
+      <a class="visitor-staff d-none d-lg-inline-flex" href="../admin/index.html"><img class="visitor-icon" src="../assets/icons/lock.svg" alt="" aria-hidden="true"> Для сотрудников</a>
+      <button class="visitor-menu-button d-lg-none" type="button" aria-label="Открыть меню" aria-controls="visitor-menu" data-bs-toggle="offcanvas" data-bs-target="#visitor-menu">
+        <img class="visitor-icon" src="../assets/icons/menu.svg" alt="" aria-hidden="true">
+      </button>
+    </div>
+  </header>
+  <div class="offcanvas offcanvas-start stolik-drawer visitor-drawer" id="visitor-menu" tabindex="-1" aria-labelledby="visitor-menu-title">
+    <div class="offcanvas-header">
+      <span class="stolik-brand" id="visitor-menu-title"><img src="../assets/branding/logo-36.svg" width="36" height="36" alt=""> СТОЛИК</span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть меню"></button>
+    </div>
+    <nav class="offcanvas-body" aria-label="Основная навигация">
+      <ul class="stolik-nav">
+        <li><a class="stolik-nav__link" href="../index.html"><img class="visitor-icon" src="../assets/icons/staff-drawer-calendar.svg" alt="" aria-hidden="true"> Бронирование</a></li>
+          <li><a class="stolik-nav__link" href="bookings.html" aria-current="page"><img class="visitor-icon" src="../assets/icons/mobile-drawer-bookings.svg" alt="" aria-hidden="true"> Мои брони</a></li>
+        <li><a class="stolik-nav__link" href="../admin/index.html"><img class="visitor-icon" src="../assets/icons/mobile-drawer-lock.svg" alt="" aria-hidden="true"> Для сотрудников</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="stolik-container visitor-main">
+    <div class="visitor-intro">
+      
+      <div>
+        <h1 class="stolik-heading">Мои бронирования</h1>
+        <p>Здесь показаны бронирования из этого браузера.</p>
+      </div>
+      
+    </div>
+    <section class="stolik-card visitor-bookings" aria-label="Список бронирований">
+      <div class="visitor-bookings__header">
+        <div class="nav stolik-plan-switch visitor-bookings__switch" id="booking-tabs" role="tablist" aria-label="Состояние бронирований">
+          <button type="button" id="active-tab" class="active" data-bs-toggle="tab" data-bs-target="#active-bookings" role="tab" aria-controls="active-bookings" aria-selected="true">Активные</button>
+          <button type="button" id="history-tab" data-bs-toggle="tab" data-bs-target="#past-bookings" role="tab" aria-controls="past-bookings" aria-selected="false">История</button>
+        </div>
+        <div class="stolik-mobile-actions"><a class="stolik-button visitor-new-booking" href="index.html">Забронировать столик</a></div>
+      </div>
+      <div class="tab-content">
+        <div class="tab-pane active" id="active-bookings" role="tabpanel" aria-labelledby="active-tab" tabindex="0">
+          <ul class="list-unstyled visitor-booking-list" data-booking-list="active"></ul>
+        </div>
+        <div class="tab-pane" id="past-bookings" role="tabpanel" aria-labelledby="history-tab" tabindex="0">
+          <ul class="list-unstyled visitor-booking-list" data-booking-list="history"></ul>
+        </div>
+      </div>
+      <template id="booking-row-template">
+        <li>
+          <a class="visitor-booking-row" href="booking.html">
+            <span class="visitor-booking-row__icon"><img class="visitor-icon" src="../assets/icons/booking-card-calendar.svg" alt="" aria-hidden="true"></span>
+            <span class="visitor-booking-row__text">
+              <strong></strong>
+              <span></span>
+            </span>
+            <span class="stolik-status" data-booking-status><img class="visitor-icon" src="../assets/icons/check-status.svg" alt="" aria-hidden="true"> <span>Подтверждена</span></span>
+            <img class="visitor-icon" src="../assets/icons/chevron-right.svg" alt="" aria-hidden="true">
+          </a>
+        </li>
+      </template>
+    </section>
+  </main>
+  <div class="stolik-container visitor-footer-wrap">
+    <footer class="stolik-footer visitor-footer">
+      <a class="stolik-brand visitor-footer__brand" href="../index.html" aria-label="СТОЛИК — главная">
+        <img src="../assets/branding/logo-29.svg" width="29" height="29" alt="">
+        СТОЛИК
+      </a>
+      <span>Ресторан «Берёзка» · Владимир</span>
+      <a class="visitor-staff" href="../admin/index.html">Для сотрудников</a>
+    </footer>
+  </div>
+</body>
+</html>

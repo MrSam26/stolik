@@ -1,0 +1,390 @@
+@use "tokens" as t;
+
+.stolik-header {
+  background: t.$brand-dark;
+  color: t.$white;
+  box-shadow: inset 0 -1px t.$dark-header-line;
+}
+
+.stolik-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: t.$header-mobile;
+}
+
+.stolik-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 21.24px;
+  font-weight: t.$font-bold;
+  text-decoration: none;
+
+  &:hover {
+    color: inherit;
+  }
+}
+
+.stolik-header a:focus-visible {
+  outline-color: currentColor;
+}
+
+.stolik-nav {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stolik-nav__link {
+  display: block;
+  padding-block: t.$gap-small;
+  color: t.$muted;
+  font-weight: t.$font-bold;
+  text-decoration: none;
+
+  &[aria-current="page"] {
+    color: t.$brand-green;
+    box-shadow: inset 0 -2px t.$brand-green;
+  }
+}
+
+.stolik-nav--sidebar {
+  display: grid;
+  gap: t.$gap-small;
+  padding: 10px;
+  border: 1px solid t.$line;
+  border-radius: t.$radius-card;
+  background: t.$surface;
+
+  .stolik-nav__link {
+    padding-inline: 14px;
+    border-radius: t.$radius-button;
+    color: t.$brand-dark;
+
+    &[aria-current="page"] {
+      background: t.$success-bg;
+      box-shadow: none;
+    }
+  }
+}
+
+.stolik-drawer {
+  --bs-offcanvas-width: 315px;
+  --bs-offcanvas-padding-x: 14px;
+  --bs-offcanvas-bg: #{t.$surface};
+  --bs-offcanvas-color: #{t.$ink};
+  --bs-offcanvas-border-width: 0;
+
+  max-width: 100%;
+}
+
+.stolik-drawer--staff {
+  --bs-offcanvas-width: 305px;
+}
+
+.stolik-drawer .stolik-nav {
+  align-items: stretch;
+  flex-direction: column;
+  gap: t.$gap-small;
+}
+
+.stolik-drawer .stolik-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 49px;
+  padding-inline: 18px;
+  border-radius: t.$radius-button;
+  color: t.$brand-dark;
+  font-size: 16px;
+
+  &[aria-current="page"] {
+    background: t.$success-bg;
+    box-shadow: none;
+  }
+}
+
+.stolik-drawer .btn-close {
+  background-image: url("../assets/icons/menu-close.svg");
+}
+
+.offcanvas-backdrop {
+  background-color: t.$ink;
+
+  &.show {
+    opacity: t.$drawer-overlay-opacity;
+  }
+}
+
+.stolik-footer {
+  min-height: 48px;
+  border-top: 1px solid t.$line;
+  color: t.$muted;
+  font-size: t.$caption-size;
+}
+
+.stolik-action-bar {
+  position: sticky;
+  inset-block-end: 0;
+  padding: 10px t.$page-gutter;
+  border-top: 1px solid t.$line;
+  background: t.$surface;
+}
+
+.stolik-card {
+  padding: var(--stolik-card-padding, 24px);
+  border: 1px solid t.$line;
+  border-radius: t.$radius-card;
+  background: t.$surface;
+}
+
+.stolik-card--visit {
+  --stolik-card-padding: 14px;
+}
+
+.stolik-card--warning {
+  border-color: t.$danger-border;
+  background: t.$warning-bg;
+  color: t.$warning-ink;
+}
+
+.stolik-card__title {
+  font-size: t.$card-title;
+  font-weight: t.$font-bold;
+}
+
+.stolik-dialog {
+  --bs-modal-width: #{t.$dialog-mobile};
+  --bs-modal-margin: #{t.$page-gutter};
+  --bs-modal-padding: 22px;
+  --bs-modal-bg: #{t.$surface};
+  --bs-modal-color: #{t.$ink};
+  --bs-modal-border-color: #{t.$line};
+  --bs-modal-border-radius: #{t.$radius-dialog};
+  --bs-modal-inner-border-radius: calc(#{t.$radius-dialog} - 1px);
+  --bs-modal-header-border-width: 0;
+  --bs-modal-footer-border-width: 0;
+
+  max-width: min(var(--bs-modal-width), calc(100% - 2 * t.$page-gutter));
+  margin-inline: auto;
+}
+
+.stolik-dialog .modal-title {
+  font-size: 24px;
+  font-weight: t.$font-bold;
+}
+
+.modal-backdrop {
+  --bs-backdrop-bg: #{t.$ink};
+  --bs-backdrop-opacity: #{t.$dialog-overlay-opacity};
+}
+
+@media (min-width: t.$desktop) {
+  .stolik-header:not(.stolik-header--staff) {
+    background: t.$surface;
+    color: t.$brand-dark;
+    box-shadow: inset 0 -1px t.$line;
+  }
+
+  .stolik-header__inner {
+    min-height: t.$header-desktop;
+  }
+
+  .stolik-brand {
+    font-size: 23.6px;
+  }
+
+  .stolik-drawer--staff {
+    --bs-offcanvas-width: 376px;
+  }
+
+  .stolik-card--visit {
+    --stolik-card-padding: #{t.$gap-desktop};
+  }
+
+  .stolik-dialog {
+    --bs-modal-width: #{t.$dialog-desktop};
+  }
+
+  .stolik-dialog .modal-title {
+    font-size: 29px;
+  }
+}
+
+.stolik-cancel-dialog {
+  p {
+    margin-bottom: 0;
+  }
+
+  .modal-content {
+    padding: 13px 21px 26px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 0;
+    border: 0;
+  }
+
+  .modal-title {
+    line-height: 35px;
+  }
+
+  .modal-body {
+    margin-top: 19px;
+  }
+
+  .stolik-cancel-number {
+    font-size: 16px;
+    font-weight: t.$font-bold;
+  }
+
+  .stolik-cancel-date {
+    margin-top: 4px;
+    color: t.$muted;
+  }
+
+  .stolik-cancel-body {
+    margin-top: 17px;
+    color: t.$muted;
+    font-size: 16px;
+  }
+
+  .modal-footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .modal-footer .stolik-button {
+    --stolik-button-height: 49px;
+
+    margin: 0;
+    padding: 0 8px;
+    font-size: t.$label-size;
+  }
+}
+
+@media (min-width: t.$desktop) {
+  .modal.show .stolik-cancel-dialog {
+    transform: translateY(-18px);
+
+    .modal-content {
+      min-height: 260px;
+    }
+  }
+}
+
+
+.stolik-mobile-copy {
+  display: none;
+}
+
+@media (min-width: t.$desktop) {
+  div.stolik-mobile-actions:not(.visitor-booking-actions, .admin-form-actions, .admin-booking-actions) {
+    display: contents;
+  }
+}
+
+@media (width < t.$desktop) {
+  .stolik-desktop-copy { display: none; }
+  .stolik-mobile-copy { display: inline; }
+
+  :is(.visitor-page, .admin-page) {
+    min-height: 100dvh;
+    padding-bottom: 0;
+  }
+
+  :is(.visitor-page, .admin-page) > div:has(> .stolik-footer) {
+    display: none;
+  }
+
+  body:is([data-page="selection"], [data-page="checkout"], [data-page="confirmation"], [data-page="booking"], [data-page="bookings"], [data-admin-page="journal"], [data-admin-page="plan"], [data-admin-page="create"], [data-admin-page="booking"]) > main {
+    padding-bottom: calc(102px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body[data-page="selection"]:has(#empty-tables[hidden]) > main {
+    padding-bottom: calc(127px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .stolik-mobile-actions {
+    position: fixed;
+    z-index: 1020;
+    inset: auto 0 0;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin: 0;
+    padding: 12px max(18px, calc((100% - 680px) / 2)) calc(25px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid t.$line;
+    background: t.$surface;
+
+    > .stolik-button {
+      --stolik-button-height: 48px;
+
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding-inline: 8px;
+      font-size: 16px;
+      line-height: 19px;
+    }
+  }
+
+  .stolik-mobile-actions--summary {
+    gap: 12px;
+    padding-top: 9px;
+  }
+
+  :is(.visitor-main, .admin-main) :is(input, select, textarea) {
+    scroll-margin-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .stolik-cancel-dialog {
+    .modal-content {
+      min-height: 260px;
+      padding: 17px 21px 26px;
+    }
+
+    .modal-header,
+    .modal-body {
+      margin-inline-end: -10px;
+    }
+
+    .modal-title {
+      line-height: 29px;
+    }
+
+    .modal-body {
+      margin-top: 22px;
+    }
+
+    .stolik-cancel-date {
+      margin-top: 7px;
+      line-height: 18px;
+    }
+
+    .stolik-cancel-body {
+      margin-top: 21px;
+      font-size: 14px;
+      line-height: 17px;
+    }
+
+    .modal-footer {
+      gap: 8px;
+      margin-top: 28px;
+    }
+  }
+}
+
+@media (width < t.$desktop) and (height >= 540px) {
+  .modal.show .stolik-cancel-dialog {
+    transform: translateY(-12px);
+  }
+}

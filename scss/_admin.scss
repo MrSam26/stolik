@@ -1,0 +1,504 @@
+@use "tokens" as t;
+
+.admin-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+
+.admin-main {
+  flex: 1;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.admin-icon {
+  display: block;
+  flex: none;
+}
+
+.admin-header__brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+
+.admin-header__title {
+  display: none;
+  padding: 3px 0 3px 19px;
+  border-inline-start: 1px solid #6c8c80;
+  color: #daebe0;
+  font-size: 16px;
+  font-weight: t.$font-bold;
+  line-height: 24px;
+}
+
+.admin-header__guest,
+.admin-header__menu,
+.admin-header__menu > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: t.$white;
+  font-size: 16px;
+  font-weight: t.$font-bold;
+  line-height: 19px;
+  text-decoration: none;
+}
+
+.admin-header__menu {
+  gap: 32px;
+  border: 0;
+  padding: 10px 8px 10px 10px;
+  background: transparent;
+
+  &:focus-visible {
+    outline-color: currentColor;
+  }
+}
+
+.admin-header__guest {
+  padding-inline-end: 17px;
+
+  &:hover {
+    color: t.$white;
+  }
+}
+
+.admin-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  padding-top: 12px;
+
+  > a:last-child {
+    margin-inline-start: auto;
+    color: t.$muted;
+    font-size: 14px;
+    font-weight: t.$font-bold;
+    text-decoration: none;
+  }
+}
+
+.admin-footer__brand {
+  color: t.$brand-dark;
+  font-size: 17.11px;
+}
+
+.admin-drawer {
+  .offcanvas-header {
+    min-height: 81px;
+    margin-inline: 22px;
+    padding: 0;
+    border-bottom: 1px solid t.$line;
+  }
+
+  .stolik-brand {
+    gap: 10px;
+    color: t.$brand-dark;
+    font-size: 23px;
+  }
+
+  .offcanvas-header .btn-close {
+    margin: 0 0 0 auto;
+    opacity: 1;
+  }
+
+  .offcanvas-body {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px 0;
+  }
+
+  .stolik-nav {
+    gap: 9px;
+  }
+
+  .stolik-nav__link {
+    gap: 16px;
+  }
+}
+
+.admin-drawer__account {
+  margin: auto 8px 0;
+  padding-top: 9px;
+  min-height: 132px;
+  border-top: 1px solid t.$line;
+}
+
+.admin-drawer__profile {
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  gap: 12px;
+  padding-inline-start: 7px;
+
+  p {
+    margin: 1px 0 0;
+    color: t.$muted;
+    font-size: t.$caption-size;
+  }
+}
+
+.admin-drawer__avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: t.$success-bg;
+}
+
+.admin-drawer__logout {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 9px 15px;
+  color: t.$ink;
+  font-weight: t.$font-bold;
+  text-decoration: none;
+}
+
+.admin-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.admin-workspace__content {
+  min-width: 0;
+}
+
+.admin-sidebar {
+  .stolik-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-height: 0;
+    padding: 9px;
+  }
+
+  .stolik-nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 47px;
+    gap: 12px;
+    padding: 8px 10px;
+    line-height: 18px;
+  }
+}
+
+.admin-intro {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 16px;
+
+  h1 {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: t.$muted;
+    font-size: 17px;
+    line-height: 21px;
+  }
+}
+
+.admin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: t.$brand-green;
+  font-size: t.$label-size;
+  font-weight: t.$font-bold;
+  line-height: 17px;
+  text-decoration: none;
+}
+
+.admin-create-cta {
+  min-width: 216px;
+  margin-top: 6px;
+}
+
+.admin-field {
+  min-width: 0;
+}
+
+.admin-field__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1px 5px;
+  margin-bottom: 6px;
+  line-height: 17px;
+
+  > span {
+    color: t.$muted;
+    font-size: 12px;
+  }
+}
+
+.admin-login {
+  display: grid;
+  width: min(1160px, 100%);
+  margin-inline: auto;
+  padding: 15px;
+}
+
+.admin-login__body {
+  min-width: 0;
+  padding: 24px 10px 30px;
+
+  h1 {
+    margin: 24px 0 0;
+    line-height: 1.2;
+  }
+
+  h1 + p {
+    margin: 4px 0 0;
+    color: t.$muted;
+    font-size: 17px;
+    line-height: 21px;
+  }
+}
+
+.admin-login__form {
+  display: grid;
+  gap: 27px;
+  margin-top: 31px;
+
+  .stolik-button {
+    --stolik-button-height: 52px;
+
+    margin-top: 10px;
+  }
+
+  #admin-password {
+    padding-inline-end: 45px;
+  }
+}
+
+.admin-password-toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: grid;
+  width: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: t.$radius-input;
+  background: transparent;
+}
+
+.admin-login__note {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 24px 0 0;
+  padding-inline-start: 3px;
+  color: t.$muted;
+  font-size: t.$label-size;
+}
+
+.admin-login__photo {
+  display: block;
+  width: 100%;
+  height: min(80vw, 380px);
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+@media (max-width: 575.98px) {
+  .admin-sidebar .stolik-nav__link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding-inline: 2px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .admin-header__menu > span {
+    display: none;
+  }
+
+  .admin-header__guest {
+    gap: 6px;
+    padding-inline-end: 0;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: t.$desktop) {
+  .admin-page {
+    padding-bottom: 31px;
+  }
+
+  .admin-main {
+    padding-top: 41px;
+  }
+
+  .admin-main--login {
+    padding-top: 72px;
+  }
+
+  .admin-header__title {
+    display: block;
+  }
+
+  .admin-footer {
+    padding-top: 17px;
+  }
+
+  .admin-workspace {
+    grid-template-columns: 214px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .admin-sidebar {
+    margin-top: 3px;
+
+    .stolik-nav {
+      grid-template-columns: 1fr;
+      min-height: 197px;
+      padding: 10px 9px;
+      align-content: start;
+    }
+
+    .stolik-nav__link {
+      gap: 14px;
+      padding-inline: 16px 10px;
+    }
+  }
+
+  .admin-intro--create {
+    margin-top: 5px;
+  }
+
+  .admin-intro--detail {
+    margin-top: 7px;
+  }
+
+  .admin-back {
+    position: absolute;
+    top: -21px;
+    left: 3px;
+  }
+
+  .admin-intro--detail .admin-back {
+    top: -24px;
+  }
+
+  .admin-login {
+    grid-template-columns: minmax(0, 605fr) minmax(0, 523fr);
+  }
+
+  .admin-login__body {
+    padding: 39px clamp(35px, 5.07vw, 73px) 25px clamp(24px, 2.57vw, 37px);
+
+    h1 {
+      font-size: clamp(29px, 3.06vw, t.$title-desktop);
+      white-space: nowrap;
+    }
+  }
+
+  .admin-login__photo {
+    height: 630px;
+  }
+}
+
+
+@media (width < t.$desktop) {
+  .admin-main {
+    max-width: 716px;
+    padding-top: 21px;
+  }
+
+  .admin-sidebar { display: none; }
+
+  .admin-header__menu {
+    min-height: 44px;
+    padding-inline: 0 4px;
+    gap: 24px;
+  }
+
+  .admin-header__menu > .admin-header__identity { display: none; }
+
+  .admin-header__menu > .admin-header__staff {
+    display: inline-flex;
+    color: #daebe0;
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  .admin-header__guest {
+    padding-inline-end: 2px;
+    gap: 9px;
+    font-size: 14px;
+
+    img { display: none; }
+  }
+
+  .admin-drawer .offcanvas-body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+  .admin-intro h1 {
+    font-size: clamp(26px, 7.45vw, 29px);
+    line-height: 35px;
+  }
+
+  .admin-intro p {
+    color: t.$muted;
+    font-size: 14px;
+    line-height: 17px;
+  }
+
+  .admin-main--login {
+    padding-top: 24px;
+  }
+
+  .admin-login-intro {
+    h1 { margin: 0; line-height: 35px; }
+
+    p {
+      margin: 4px 0 20px;
+      color: t.$muted;
+      font-size: 14px;
+      line-height: 17px;
+    }
+  }
+
+  .admin-login {
+    min-height: 366px;
+    padding: 16px;
+  }
+
+  .admin-login__body { padding: 0; }
+
+  .admin-login__photo { display: none; }
+
+  .admin-login__form {
+    gap: 11px;
+    margin-top: 22px;
+
+    .stolik-button {
+      --stolik-button-height: 48px;
+
+      margin-top: 9px;
+    }
+  }
+
+  .admin-login__note {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 17px;
+  }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="../assets/branding/logo-40.svg" type="image/svg+xml">
+  <title>Оформление брони — СТОЛИК</title>
+  <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <script defer src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/visitor.js"></script>
+</head>
+<body class="visitor-page" data-page="checkout">
+  <header class="stolik-header">
+    <div class="stolik-container stolik-header__inner visitor-header">
+      <a class="stolik-brand" href="../index.html" aria-label="СТОЛИК — главная">
+        <picture>
+          <source media="(width &lt; 992px)" srcset="../assets/branding/logo-36.svg" width="36" height="36">
+          <img src="../assets/branding/logo-40.svg" width="40" height="40" alt="">
+        </picture>
+        СТОЛИК
+      </a>
+      <nav class="visitor-header__nav d-none d-lg-block" aria-label="Основная навигация">
+        <ul class="stolik-nav">
+          <li><a class="stolik-nav__link" href="../index.html" aria-current="page">Бронирование</a></li>
+          <li><a class="stolik-nav__link" href="bookings.html">Мои брони</a></li>
+        </ul>
+      </nav>
+      <a class="visitor-staff d-none d-lg-inline-flex" href="../admin/index.html"><img class="visitor-icon" src="../assets/icons/lock.svg" alt="" aria-hidden="true"> Для сотрудников</a>
+      <button class="visitor-menu-button d-lg-none" type="button" aria-label="Открыть меню" aria-controls="visitor-menu" data-bs-toggle="offcanvas" data-bs-target="#visitor-menu">
+        <img class="visitor-icon" src="../assets/icons/menu.svg" alt="" aria-hidden="true">
+      </button>
+    </div>
+  </header>
+  <div class="offcanvas offcanvas-start stolik-drawer visitor-drawer" id="visitor-menu" tabindex="-1" aria-labelledby="visitor-menu-title">
+    <div class="offcanvas-header">
+      <span class="stolik-brand" id="visitor-menu-title"><img src="../assets/branding/logo-36.svg" width="36" height="36" alt=""> СТОЛИК</span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть меню"></button>
+    </div>
+    <nav class="offcanvas-body" aria-label="Основная навигация">
+      <ul class="stolik-nav">
+        <li><a class="stolik-nav__link" href="../index.html" aria-current="page"><img class="visitor-icon" src="../assets/icons/staff-drawer-calendar.svg" alt="" aria-hidden="true"> Бронирование</a></li>
+          <li><a class="stolik-nav__link" href="bookings.html"><img class="visitor-icon" src="../assets/icons/mobile-drawer-bookings.svg" alt="" aria-hidden="true"> Мои брони</a></li>
+        <li><a class="stolik-nav__link" href="../admin/index.html"><img class="visitor-icon" src="../assets/icons/mobile-drawer-lock.svg" alt="" aria-hidden="true"> Для сотрудников</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="stolik-container visitor-main">
+    <div class="visitor-intro visitor-intro--back">
+      <a class="visitor-back" href="index.html" data-return><img class="visitor-icon" src="../assets/icons/arrow-back.svg" alt="" aria-hidden="true"> К выбору столика</a>
+      <div>
+        <h1 class="stolik-heading">Оформление брони</h1>
+        <p>Проверьте параметры визита и укажите контакты.</p>
+      </div>
+      <span class="stolik-status stolik-step">Шаг 2 из 2</span>
+    </div>
+    <div class="visitor-checkout-grid">
+      <section class="stolik-card visitor-contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Контактные данные</h2>
+        <form action="confirmation.html" id="checkout-form">
+          <div class="visitor-contact__fields">
+            <div>
+              <label class="stolik-label" for="guest-name">Имя гостя · обязательно</label>
+              <div class="stolik-field stolik-field--with-icon">
+                <img class="visitor-icon stolik-field__icon" src="../assets/icons/user.svg" alt="" aria-hidden="true">
+                <input class="stolik-input" id="guest-name" type="text" autocomplete="name" value="Иван Петров" required>
+              </div>
+            </div>
+            <div>
+              <label class="stolik-label" for="guest-phone">Телефон · обязательно</label>
+              <div class="stolik-field stolik-field--with-icon">
+                <img class="visitor-icon stolik-field__icon" src="../assets/icons/phone.svg" alt="" aria-hidden="true">
+                <input class="stolik-input" id="guest-phone" type="tel" autocomplete="tel" value="+7 (900) 123-45-67" aria-describedby="phone-error" required>
+              </div>
+              <p class="stolik-field-error" id="phone-error" hidden>Введите номер в формате +7 (900) 123-45-67.</p>
+            </div>
+          </div>
+          <div class="visitor-contact__comment">
+            <label class="stolik-label" for="guest-comment">Комментарий · необязательно</label>
+            <div class="visitor-comment">
+              <img class="visitor-icon" src="../assets/icons/comment.svg" alt="" aria-hidden="true">
+              <textarea class="stolik-input" id="guest-comment" maxlength="200" aria-describedby="comment-count">У окна, пожалуйста</textarea>
+              <output id="comment-count" for="guest-comment">18 / 200</output>
+            </div>
+          </div>
+          <p class="stolik-field-error visitor-contact__error" id="checkout-error" role="alert" hidden></p>
+          <div class="visitor-contact__actions">
+            <a class="visitor-back" id="checkout-choose-again" href="index.html" aria-describedby="checkout-error" hidden>Вернуться к выбору столика</a>
+            <div class="stolik-mobile-actions"><button class="stolik-button" type="submit"><img class="visitor-icon" src="../assets/icons/button-check.svg" alt="" aria-hidden="true"> Подтвердить бронь</button></div>
+          </div>
+        </form>
+      </section>
+      <section class="stolik-card visitor-review" aria-labelledby="visit-review-title">
+        <h2 id="visit-review-title"><img class="visitor-icon" src="../assets/icons/review.svg" alt="" aria-hidden="true"> Ваша бронь</h2>
+        <dl class="visitor-facts">
+          <div class="visitor-facts__row">
+            <dt><img class="visitor-icon" src="../assets/icons/location.svg" alt="" aria-hidden="true"> Зал</dt>
+            <dd data-visit="hall">Основной зал</dd>
+          </div>
+          <div class="visitor-facts__row">
+            <dt><img class="visitor-icon" src="../assets/icons/table.svg" alt="" aria-hidden="true"> Столик</dt>
+            <dd data-visit="table">№3 · у окна</dd>
+          </div>
+          <div class="visitor-facts__row">
+            <dt><img class="visitor-icon" src="../assets/icons/guests.svg" alt="" aria-hidden="true"> Гости</dt>
+            <dd data-visit="guests">2 гостя</dd>
+          </div>
+          <div class="visitor-facts__row">
+            <dt><img class="visitor-icon" src="../assets/icons/calendar.svg" alt="" aria-hidden="true"> Дата</dt>
+            <dd data-visit="date">Сб, 30 января 2027</dd>
+          </div>
+          <div class="visitor-facts__row">
+            <dt><img class="visitor-icon" src="../assets/icons/clock.svg" alt="" aria-hidden="true"> Время</dt>
+            <dd data-visit="time">19:00–21:00</dd>
+          </div>
+        </dl>
+        <a class="visitor-back visitor-review__edit" href="index.html" data-return><img class="visitor-icon" src="../assets/icons/review-edit.svg" alt="" aria-hidden="true"> <span class="stolik-desktop-copy">Изменить параметры</span><span class="stolik-mobile-copy">Изменить</span></a>
+      </section>
+    </div>
+  </main>
+  <div class="stolik-container visitor-footer-wrap">
+    <footer class="stolik-footer visitor-footer">
+      <a class="stolik-brand visitor-footer__brand" href="../index.html" aria-label="СТОЛИК — главная">
+        <img src="../assets/branding/logo-29.svg" width="29" height="29" alt="">
+        СТОЛИК
+      </a>
+      <span>Ресторан «Берёзка» · Владимир</span>
+      <a class="visitor-staff" href="../admin/index.html">Для сотрудников</a>
+    </footer>
+  </div>
+</body>
+</html>

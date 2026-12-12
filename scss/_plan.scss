@@ -1,0 +1,363 @@
+@use "tokens" as t;
+
+.stolik-plan-switch {
+  display: inline-flex;
+  gap: t.$gap-small;
+  padding: 3px;
+  border: 1px solid t.$line;
+  border-radius: t.$radius-button;
+  background: t.$tab-bg;
+}
+
+.stolik-plan-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 34px;
+  border: 0;
+  border-radius: t.$radius-input;
+  background: transparent;
+  color: t.$muted;
+  font-size: t.$caption-size;
+  font-weight: t.$font-bold;
+
+  &[aria-pressed="true"] {
+    background: t.$brand-green;
+    color: t.$white;
+  }
+}
+
+.stolik-plan {
+  position: relative;
+  aspect-ratio: 354 / 246;
+  border: 2px solid t.$plan-border;
+  border-radius: t.$radius-plan;
+  background: repeating-linear-gradient(
+    to bottom,
+    t.$plan-floor 0 23px,
+    t.$plan-line 23px 24px
+  );
+}
+
+.stolik-plan--staff {
+  aspect-ratio: 354 / 294;
+}
+
+.stolik-plan--journal {
+  aspect-ratio: 384 / 322;
+}
+
+.stolik-plan__window,
+.stolik-plan__bench,
+.stolik-plan__entrance {
+  border: 1px solid t.$plan-border;
+}
+
+.stolik-plan__window {
+  height: 5px;
+  background: t.$plan-window;
+}
+
+.stolik-plan__bench {
+  width: 13px;
+  background: t.$plan-bench;
+}
+
+.stolik-plan__entrance {
+  display: grid;
+  width: 68px;
+  min-height: 19px;
+  place-items: center;
+  border-radius: 4px;
+  background: t.$plan-entrance;
+  color: t.$muted;
+  font-size: 11px;
+  font-weight: t.$font-bold;
+}
+
+.stolik-table {
+  --stolik-table-bg: #{t.$table-free-bg};
+  --stolik-table-border: #{t.$table-free-border};
+  --stolik-table-ink: #{t.$brand-dark};
+  --stolik-table-width: 50px;
+  --stolik-table-wide-width: 65px;
+  --stolik-table-height: 32px;
+  --stolik-table-number-size: 17px;
+
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--stolik-table-width);
+  min-height: var(--stolik-table-height);
+  padding: 0;
+  border: 1.3px solid var(--stolik-table-border);
+  border-radius: t.$radius-table;
+  background: var(--stolik-table-bg);
+  color: var(--stolik-table-ink);
+  font-weight: t.$font-bold;
+  line-height: 1;
+
+  &[data-table-highlight] {
+    --stolik-table-bg: #{t.$brand-green};
+    --stolik-table-border: #{t.$brand-dark};
+    --stolik-table-ink: #{t.$white};
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.stolik-table--occupied {
+  --stolik-table-bg: #{t.$neutral-bg};
+  --stolik-table-border: #{t.$table-occupied-border};
+  --stolik-table-ink: #{t.$table-occupied-ink};
+}
+
+.stolik-table--wide {
+  width: var(--stolik-table-wide-width);
+}
+
+.stolik-table--round {
+  border-radius: 100px;
+}
+
+.stolik-table__number {
+  font-size: var(--stolik-table-number-size);
+}
+
+.stolik-table__capacity {
+  font-size: 11px;
+}
+
+.stolik-plan--staff .stolik-table {
+  --stolik-table-width: 71px;
+  --stolik-table-wide-width: 86px;
+  --stolik-table-height: 52px;
+  --stolik-table-number-size: 18px;
+}
+
+.stolik-table-position {
+  position: relative;
+  display: inline-grid;
+}
+
+.stolik-table-position .stolik-table {
+  position: relative;
+}
+
+.stolik-table-seat {
+  position: absolute;
+  width: 18px;
+  height: 12px;
+  border: 1px solid t.$table-free-border;
+  border-radius: 4px;
+  background: t.$table-free-bg;
+}
+
+.stolik-table-position:has(.stolik-table--occupied) .stolik-table-seat {
+  border-color: t.$table-occupied-border;
+  background: t.$neutral-bg;
+}
+
+.stolik-table-position:has([data-table-highlight]) .stolik-table-seat {
+  border-color: t.$brand-dark;
+  background: t.$brand-green;
+}
+
+@media (min-width: t.$desktop) {
+  .stolik-plan {
+    aspect-ratio: 845 / 374;
+  }
+
+  .stolik-plan--staff {
+    aspect-ratio: 715 / 420;
+  }
+
+  .stolik-plan--journal {
+    aspect-ratio: 384 / 322;
+  }
+
+  .stolik-table {
+    --stolik-table-width: 71px;
+    --stolik-table-wide-width: 86px;
+    --stolik-table-height: 52px;
+    --stolik-table-number-size: 18px;
+  }
+}
+
+.stolik-plan--interactive {
+  min-height: 228px;
+}
+
+.stolik-plan__windows {
+  position: absolute;
+  inset: -1px 9% auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+
+  span {
+    display: block;
+    width: 58%;
+    border-radius: 2px;
+  }
+}
+
+.stolik-plan__window-label {
+  position: absolute;
+  top: 8px;
+  left: 11px;
+  color: t.$muted;
+  font-size: 11px;
+  font-weight: t.$font-bold;
+}
+
+.stolik-plan__bench {
+  position: absolute;
+  height: 35%;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    to bottom,
+    t.$plan-bench 0 20px,
+    t.$plan-border 20px 21px
+  );
+}
+
+.stolik-plan__bench--left {
+  top: 41%;
+  left: 5px;
+}
+
+.stolik-plan__bench--right {
+  top: 28%;
+  right: 5px;
+}
+
+.stolik-plan__entrance {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.stolik-plan__tables {
+  position: absolute;
+  inset: 6.9% 3.4% 12.1%;
+  display: grid;
+  grid-template-columns: repeat(var(--stolik-plan-columns, 3), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--stolik-plan-rows, 3), minmax(0, 1fr));
+  place-items: center;
+}
+
+.stolik-table-position .stolik-table {
+  gap: 2px;
+}
+
+.stolik-table-seat--top,
+.stolik-table-seat--top-left,
+.stolik-table-seat--top-right {
+  top: -6px;
+}
+
+.stolik-table-seat--bottom,
+.stolik-table-seat--bottom-left,
+.stolik-table-seat--bottom-right {
+  bottom: -6px;
+}
+
+.stolik-table-seat--top,
+.stolik-table-seat--bottom {
+  left: calc(50% - 9px);
+}
+
+.stolik-table-seat--top-left,
+.stolik-table-seat--bottom-left {
+  right: calc(50% + 4px);
+}
+
+.stolik-table-seat--top-right,
+.stolik-table-seat--bottom-right {
+  left: calc(50% + 4px);
+}
+
+.stolik-table-seat--left,
+.stolik-table-seat--right {
+  top: calc(50% - 9px);
+  width: 12px;
+  height: 18px;
+}
+
+.stolik-table-seat--left {
+  left: -6px;
+}
+
+.stolik-table-seat--right {
+  right: -6px;
+}
+
+.stolik-plan__icon {
+  display: block;
+  flex: none;
+}
+
+
+.stolik-plan__tag {
+  display: none;
+}
+
+@media (width < t.$desktop) {
+  #room-plan .stolik-plan {
+    min-height: 0;
+  }
+
+  #room-plan .stolik-plan__tag {
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 50%;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 6px;
+    border-radius: 12px;
+    background: t.$success-bg;
+    color: t.$success-ink;
+    font-size: 11px;
+    font-weight: t.$font-bold;
+    line-height: 13px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+
+    &[data-status="selected"] {
+      background: t.$brand-green;
+      color: t.$white;
+    }
+
+    &[data-status="occupied"] {
+      background: t.$neutral-bg;
+      color: t.$neutral-ink;
+    }
+  }
+
+  #room-plan .stolik-plan__tables {
+    inset-block: 4% 14.5%;
+  }
+
+  #room-plan .stolik-table {
+    gap: 0;
+
+    &::before {
+      position: absolute;
+      inset: -6px 0;
+      content: "";
+    }
+  }
+
+  #room-plan .stolik-table__capacity {
+    font-size: 9px;
+  }
+}
